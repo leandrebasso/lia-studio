@@ -11,6 +11,7 @@
 <link rel="apple-touch-icon" href="icon-192.png">
 <style>
 :root{
+  --head:176px; --gut:30px;
   --bg:#121215; --panel:#1b1b20; --panel2:#24242b; --panel3:#2d2d36;
   --line:#34343d; --txt:#dcdce4; --dim:#8d8d99; --acc:#e08a3c; --acc2:#f4ae6a;
   --blue:#4a90d9; --green:#4fae7a; --pink:#c1639a;
@@ -53,23 +54,23 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:50%;bac
 .meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,#4fae7a,#d8c14a 70%,#d4634a);transition:width .06s linear}
 .workspace{flex:1;display:flex;flex-direction:column;min-height:0}
 .arrange{flex:1;overflow:auto;background:#151519;min-height:120px}
-.ruler{display:grid;grid-template-columns:170px 1fr;position:sticky;top:0;z-index:4;background:#1a1a1f;border-bottom:1px solid #0d0d10}
+.ruler{display:grid;grid-template-columns:var(--head) 1fr;position:sticky;top:0;z-index:4;background:#1a1a1f;border-bottom:1px solid #0d0d10}
 .ruler .rlabel{padding:5px 10px;font-size:10px;letter-spacing:.12em;color:#77778a;text-transform:uppercase;border-right:1px solid #26262e}
-.ruler .rgrid{display:grid;padding-right:6px;grid-template-columns:repeat(16,minmax(30px,1fr));background:#101014}
+.ruler .rgrid{display:grid;padding:0 6px 0 var(--gut);grid-template-columns:repeat(16,minmax(30px,1fr));background:#101014}
 .ruler .rgrid div{font-size:9px;color:#6b6b7a;padding:4px 0 3px;text-align:center;border-right:1px solid #1e1e25}
 .ruler .rgrid div:nth-child(4n){border-right-color:#33333d;color:#9c9cab}
-.track{display:grid;grid-template-columns:170px 1fr;border-bottom:1px solid #101014}
-.thead{display:flex;align-items:center;gap:6px;padding:6px 8px;background:#1e1e24;border-right:1px solid #2b2b34;cursor:pointer;position:relative;min-width:0}
+.track{display:grid;grid-template-columns:var(--head) 1fr;border-bottom:1px solid #101014}
+.thead{display:flex;align-items:center;gap:5px;padding:6px 6px;background:#1e1e24;border-right:1px solid #2b2b34;cursor:pointer;position:relative;min-width:0}
 .thead::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--c,#666)}
 .track.sel .thead{background:#26262e}
 .track.sel .thead::before{width:5px}
 .tname{font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1;padding-left:4px}
 .tools{display:flex;gap:3px;align-items:center}
-.mini{width:19px;height:19px;display:grid;place-items:center;background:#2a2a31;border:1px solid #383841;border-radius:3px;font-size:9px;font-weight:700;color:#9a9aa6;cursor:pointer;padding:0}
+.mini{width:18px;height:18px;display:grid;place-items:center;background:#2a2a31;border:1px solid #383841;border-radius:3px;font-size:9px;font-weight:700;color:#9a9aa6;cursor:pointer;padding:0}
 .mini:hover{color:#fff}
 .mini.on{background:var(--acc);border-color:#f0b070;color:#1a1208}
 .mini.on.solo{background:#7fb6e6;border-color:#a8d0f2;color:#0d1b28}
-.tvol{width:52px}
+.tvol{width:44px}
 .tlane{background:#1a1a1f;min-width:0;overflow:hidden}
 .drums{display:flex;flex-direction:column;gap:1px;padding:3px 0}
 .drow{display:grid;grid-template-columns:26px 1fr;align-items:center;gap:4px}
@@ -82,6 +83,7 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:50%;bac
 .cell.muted{opacity:.32}
 .cell.cur{outline:1px solid #ffffff55;outline-offset:-1px}
 .mlane{padding:4px 0 6px}
+.mlane .cells{padding-left:var(--gut)}
 .mlane .cells{height:46px}
 .mel{height:46px;background:#1c1c22}
 .mel i{position:absolute;left:2px;right:2px;height:9%;min-height:4px;border-radius:2px;background:var(--c,#4a90d9);opacity:.95}
@@ -105,6 +107,7 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:50%;bac
 .toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%) translateY(20px);background:#2a2a33;border:1px solid #45454f;color:#fff;padding:8px 14px;border-radius:5px;font-size:12px;opacity:0;pointer-events:none;transition:.25s;z-index:50}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 @media (max-width:720px){
+  :root{--head:118px; --gut:22px}
   .menubar{height:32px;gap:8px;padding:0 6px}
   .menus button{padding:4px 6px;font-size:11px}
   .transport{gap:6px;padding:6px}
@@ -114,7 +117,7 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:50%;bac
   .track{grid-template-columns:118px 1fr}
   .thead{padding:5px 6px;gap:4px}
   .tname{font-size:11px}
-  .tvol{width:38px}
+  .tvol{width:34px}
   .drow{grid-template-columns:18px 1fr}
   .rrow{grid-template-columns:38px repeat(16,minmax(26px,1fr))}
   .editor{flex-basis:228px}
