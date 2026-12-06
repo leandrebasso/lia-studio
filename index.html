@@ -56,7 +56,7 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:50%;bac
 .arrange{flex:1;overflow:auto;background:#151519;min-height:120px}
 .ruler{display:grid;grid-template-columns:var(--head) 1fr;position:sticky;top:0;z-index:4;background:#1a1a1f;border-bottom:1px solid #0d0d10}
 .ruler .rlabel{padding:5px 10px;font-size:10px;letter-spacing:.12em;color:#77778a;text-transform:uppercase;border-right:1px solid #26262e}
-.ruler .rgrid{display:grid;padding:0 6px 0 var(--gut);grid-template-columns:repeat(16,minmax(30px,1fr));background:#101014}
+.ruler .rgrid{display:grid;padding:0 6px 0 var(--gut);gap:2px;grid-template-columns:repeat(16,minmax(30px,1fr));background:#101014}
 .ruler .rgrid div{font-size:9px;color:#6b6b7a;padding:4px 0 3px;text-align:center;border-right:1px solid #1e1e25}
 .ruler .rgrid div:nth-child(4n){border-right-color:#33333d;color:#9c9cab}
 .track{display:grid;grid-template-columns:var(--head) 1fr;border-bottom:1px solid #101014}
@@ -100,6 +100,7 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:50%;bac
 .rcell.inscale{background:#232330}
 .rcell.beat{background:#282833}
 .rcell:hover{border-color:#5a5a68}
+.rcell.cur{outline:1px solid #ffffff55;outline-offset:-1px}
 .rcell.on{background:var(--c,#4a90d9);border-color:#fff3;box-shadow:0 0 8px -1px var(--c,#4a90d9)}
 .empty{padding:18px;color:#7a7a88;font-size:12px;text-align:center}
 .status{flex:0 0 auto;display:flex;align-items:center;gap:12px;padding:4px 10px;background:#0e0e11;border-top:1px solid #26262e;font-size:10.5px;color:#6f6f7d}
@@ -362,7 +363,7 @@ function setStep(s){
   curEls.forEach(function(el){el.classList.remove('cur')});
   curEls=[];
   if(s<0) return;
-  var list=document.querySelectorAll('.cell[data-step="'+s+'"]');
+  var list=document.querySelectorAll('.cell[data-step="'+s+'"], .rcell[data-step="'+s+'"]');
   for(var i=0;i<list.length;i++){ list[i].classList.add('cur'); curEls.push(list[i]); }
 }
 function paintMeter(){
@@ -435,6 +436,7 @@ function renderRoll(){
     h+='</div>';
   }
   $('#roll').innerHTML=h;
+  setStep(state.step);
 }
 function render(){ renderRuler(); renderTracks(); renderRoll(); }
 
